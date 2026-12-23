@@ -1,0 +1,12 @@
+# Layer applied when a dsh profile lists the dsh-timesense bundle.
+# No default deadline: the plugin stays silent until a deadline is set for the
+# session in the chat (tool `timesense_deadline`). To give every session a default,
+# restate this whole row in your profile's cordis.patch.yml and add ONE of:
+#   deadline: '2026-12-31T21:54:00+08:00'   # absolute, ISO 8601 with offset
+#   minutes: 60                             # from each session's first turn
+- insert:
+    - id: timesense
+      name: dsh-timesense
+      config:
+        factor: 1
+        language: zh

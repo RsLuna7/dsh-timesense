@@ -1,0 +1,226 @@
+[
+ {
+  "name": "basic fits / does not fit / done skipped",
+  "minutes": 60,
+  "start": 0,
+  "now": 600,
+  "factor": 1.0,
+  "machine": null,
+  "tasks": [
+   {
+    "id": "T1",
+    "title": "写引言",
+    "minutes": 30,
+    "status": "todo"
+   },
+   {
+    "id": "T2",
+    "title": "跑实验",
+    "minutes": 60,
+    "status": "todo"
+   },
+   {
+    "id": "T3",
+    "title": "已完成",
+    "minutes": 5,
+    "status": "done"
+   }
+  ],
+  "expected": "剩余 00:50:00\nT1 写引言 30分 来得及\nT2 跑实验 60分 来不及"
+ },
+ {
+  "name": "remaining overrides minutes",
+  "minutes": 30,
+  "start": 100,
+  "now": 400,
+  "factor": 1.0,
+  "machine": null,
+  "tasks": [
+   {
+    "id": "A",
+    "title": "task a",
+    "minutes": 40,
+    "status": "todo",
+    "remaining": 12.5
+   }
+  ],
+  "expected": "剩余 00:25:00\nA task a 12.5分 来得及"
+ },
+ {
+  "name": "safety factor",
+  "minutes": 10,
+  "start": 0,
+  "now": 0,
+  "factor": 1.5,
+  "machine": null,
+  "tasks": [
+   {
+    "id": "A",
+    "title": "a",
+    "minutes": 6,
+    "status": "todo"
+   },
+   {
+    "id": "B",
+    "title": "b",
+    "minutes": 7,
+    "status": "todo"
+   }
+  ],
+  "expected": "剩余 00:10:00\nA a 6分 来得及\nB b 7分 来不及"
+ },
+ {
+  "name": "machine queued, no info",
+  "minutes": 60,
+  "start": 0,
+  "now": 0,
+  "factor": 1.0,
+  "machine": null,
+  "tasks": [
+   {
+    "id": "M",
+    "title": "train",
+    "minutes": 10,
+    "status": "todo",
+    "machine": 20
+   }
+  ],
+  "expected": "剩余 01:00:00\nM train 30分 来得及"
+ },
+ {
+  "name": "machine running / queued behind / ready",
+  "minutes": 45,
+  "start": 0,
+  "now": 300,
+  "factor": 1.0,
+  "machine": {
+   "running": "M1",
+   "left": 5,
+   "ready": [
+    "M3"
+   ]
+  },
+  "tasks": [
+   {
+    "id": "M1",
+    "title": "run1",
+    "minutes": 2,
+    "status": "todo",
+    "machine": 30
+   },
+   {
+    "id": "M2",
+    "title": "run2",
+    "minutes": 3,
+    "status": "todo",
+    "machine": 20
+   },
+   {
+    "id": "M3",
+    "title": "run3",
+    "minutes": 4,
+    "status": "todo",
+    "machine": 10
+   },
+   {
+    "id": "H",
+    "title": "hand",
+    "minutes": 8,
+    "status": "todo"
+   }
+  ],
+  "expected": "剩余 00:40:00\nM1 run1 运行中 7分 来得及\nM2 run2 28分 来得及\nM3 run3 结果已出 4分 来得及\nH hand 8分 来得及"
+ },
+ {
+  "name": "overdue clamps clock",
+  "minutes": 1,
+  "start": 0,
+  "now": 3600,
+  "factor": 1.0,
+  "machine": null,
+  "tasks": [
+   {
+    "id": "A",
+    "title": "a",
+    "minutes": 0,
+    "status": "todo"
+   },
+   {
+    "id": "B",
+    "title": "b",
+    "minutes": 1,
+    "status": "todo"
+   }
+  ],
+  "expected": "剩余 00:00:00\nA a 0分 来不及\nB b 1分 来不及"
+ },
+ {
+  "name": "g formatting",
+  "minutes": 100000,
+  "start": 0,
+  "now": 0.5,
+  "factor": 1.0,
+  "machine": null,
+  "tasks": [
+   {
+    "id": "a",
+    "title": "third",
+    "minutes": 0.3333333333333333,
+    "status": "todo"
+   },
+   {
+    "id": "b",
+    "title": "big",
+    "minutes": 12345,
+    "status": "todo"
+   },
+   {
+    "id": "c",
+    "title": "tiny",
+    "minutes": 0.0001,
+    "status": "todo"
+   },
+   {
+    "id": "d",
+    "title": "tinier",
+    "minutes": 1.234e-05,
+    "status": "todo"
+   },
+   {
+    "id": "e",
+    "title": "hundred",
+    "minutes": 100,
+    "status": "todo"
+   },
+   {
+    "id": "f",
+    "title": "2.50",
+    "minutes": 2.5,
+    "status": "todo"
+   },
+   {
+    "id": "g",
+    "title": "1e6",
+    "minutes": 1000000.0,
+    "status": "todo"
+   },
+   {
+    "id": "h",
+    "title": "9999.6",
+    "minutes": 9999.6,
+    "status": "todo"
+   }
+  ],
+  "expected": "剩余 1666:39:59\na third 0.3333分 来得及\nb big 1.234e+04分 来得及\nc tiny 0.0001分 来得及\nd tinier 1.234e-05分 来得及\ne hundred 100分 来得及\nf 2.50 2.5分 来得及\ng 1e6 1e+06分 来不及\nh 9999.6 1e+04分 来得及"
+ },
+ {
+  "name": "hours over 99 and fractional seconds",
+  "minutes": 6000.99,
+  "start": 0,
+  "now": 0,
+  "factor": 1.0,
+  "machine": null,
+  "tasks": [],
+  "expected": "剩余 100:00:59"
+ }
+]

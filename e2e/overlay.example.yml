@@ -1,0 +1,21 @@
+# Keyless end-to-end check (see README, "Verification"). Replace ABS with absolute paths.
+# Disables the rows that would upload session logs or call a title model.
+- id: session-log-deepseek
+  disabled: true
+- id: session-title-llm
+  disabled: true
+- id: session-telemetry-otel
+  disabled: true
+- insert:
+    - id: script-model
+      name: 'ABS/run-dir/script-model.js'   # copy of e2e/script-model.js next to the dsh install
+      config:
+        logFile: 'ABS/run-dir/requests.jsonl'
+    - id: timesense
+      name: 'ABS/dsh-timesense/lib/index.js'
+      config:
+        minutes: 60
+- id: agent-default-model
+  config:
+    provider: script
+    model: script
